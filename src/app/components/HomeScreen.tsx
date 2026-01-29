@@ -69,7 +69,7 @@ export function HomeScreen() {
           </div>
         </div>
         <div className="text-center mb-6">
-          <p className="text-gray-800 text-lg">Friday, January 26</p>
+          <p className="text-gray-800 text-lg">Thirsday, January 29</p>
           <p className="text-xs text-gray-500 mt-1">2026</p>
         </div>
 

@@ -26,6 +26,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
             return (
               <button
                 key={tab.id}
+                style={{cursor: "pointer"}}
                 onClick={() => onTabChange(tab.id)}
                 className={`
                   flex flex-col items-center justify-center gap-1 transition-colors
