@@ -6,9 +6,9 @@ export function HomeScreen() {
   const [selectedDay, setSelectedDay] = useState(3); // Thursday (today)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [symptomDays, setSymptomDays] = useState<Set<string>>(new Set([
-    '2024-12-23', // Monday - symptom day
-    '2024-12-24', // Tuesday - symptom day
-    '2024-12-25', // Wednesday - symptom day
+    '2025-12-23', // Monday - symptom day
+    '2025-12-24', // Tuesday - symptom day
+    '2025-12-25', // Wednesday - symptom day
   ]));
 
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -33,8 +33,11 @@ export function HomeScreen() {
       return 'symptom'; // Orange
     }
     // Future 3 days - predicted risk (Fri-Sun, indices 4-6)
-    if (index > 3) {
+    if (index > 3 && index < 5) {
       return 'risk'; // Red
+    }
+    if (index > 4) {
+      return 'normal'; // green
     }
     // Today (Thu, index 3)
     if (index === 3) {
@@ -62,12 +65,12 @@ export function HomeScreen() {
           </button>
           <div className="flex items-center gap-2 text-gray-600">
             <MapPin className="w-4 h-4" />
-            <span className="text-sm">San Francisco, CA</span>
+            <span className="text-sm">Astana, KZ</span>
           </div>
         </div>
         <div className="text-center mb-6">
-          <p className="text-gray-800 text-lg">Friday, December 26</p>
-          <p className="text-xs text-gray-500 mt-1">2024</p>
+          <p className="text-gray-800 text-lg">Friday, January 26</p>
+          <p className="text-xs text-gray-500 mt-1">2026</p>
         </div>
 
         {/* Daily Symptom Checker */}
