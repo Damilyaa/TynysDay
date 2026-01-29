@@ -11,7 +11,7 @@ export function ProfileScreen() {
           </div>
           <div className="text-left">
             <h2 className="text-xl text-gray-800">Yasmin</h2>
-            <p className="text-sm text-gray-500">yasmine@gmail.com</p>
+            <p className="text-sm text-gray-500">yasmin@gmail.com</p>
           </div>
         </button>
       </div>
