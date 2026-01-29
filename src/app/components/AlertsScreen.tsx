@@ -61,10 +61,11 @@ export function AlertsScreen() {
 
   // ✅ Hooks MUST be inside the component
   const [notifications, setNotifications] = useState({
-    highRisk: true,
-    dailySummary: true,
-    weeklyReport: false,
-  });
+  highRisk: false,
+  dailySummary: false,
+  weeklyReport: false,
+});
+
 
   const toggleNotification = (key: keyof typeof notifications) => {
     setNotifications((prev) => ({
