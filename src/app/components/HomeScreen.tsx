@@ -33,12 +33,12 @@ export function HomeScreen() {
       return 'symptom'; // Orange
     }
     // Future 3 days - predicted risk (Fri-Sun, indices 4-6)
-    if (index > 3 && index < 5) {
+    if (index > 3 && index < 6) {
       return 'risk'; // Red
     }
-    if (index > 4) {
-      return 'normal'; // green
-    }
+
+   
+    
     // Today (Thu, index 3)
     if (index === 3) {
       return 'today';
@@ -98,6 +98,10 @@ export function HomeScreen() {
                 bgClass = isSelected 
                   ? 'bg-teal-500 text-white shadow-md' 
                   : 'bg-teal-100 text-teal-700 hover:bg-teal-200';
+              } else if (status === 'normal') {
+                let bgClass =
+                "bg-green-100 text-green-700 hover:bg-green-200"; // ✅ normal green
+              let indicator: React.ReactNode = null;
               }
               
               if (isSelected && status === 'normal') {
