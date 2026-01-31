@@ -6,9 +6,9 @@ export function HomeScreen() {
   const [selectedDay, setSelectedDay] = useState(3); // Thursday (today)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [symptomDays, setSymptomDays] = useState<Set<string>>(new Set([
-    '2026-01-14', // Monday - symptom day
-    '2026-01-15', // Tuesday - symptom day
-    '2026-01-18', // Wednesday - symptom day
+    '2026-01-15', // Monday - symptom day
+    '2026-01-17', // Tuesday - symptom day
+    '2025-01-18', // Wednesday - symptom day
   ]));
 
   const days = ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'];
@@ -25,7 +25,7 @@ export function HomeScreen() {
   };
 
   const getDayStatus = (index: number) => {
-    const dateKey = `2025-12-${String(dates[index]).padStart(2, '0')}`;
+    const dateKey = `2024-12-${String(dates[index]).padStart(2, '0')}`;
     const hasSymptom = symptomDays.has(dateKey);
     
     // Past 3 days with symptoms (Mon-Wed, indices 0-2)
@@ -69,7 +69,7 @@ export function HomeScreen() {
           </div>
         </div>
         <div className="text-center mb-6">
-          <p className="text-gray-800 text-lg">Saturday, January 31</p>
+          <p className="text-gray-800 text-lg">Thirsday, January 29</p>
           <p className="text-xs text-gray-500 mt-1">2026</p>
         </div>
 
