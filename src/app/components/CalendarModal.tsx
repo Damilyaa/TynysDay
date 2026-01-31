@@ -55,7 +55,7 @@ export function CalendarModal({ isOpen, onClose, symptomDays, onToggleSymptom }:
   };
 
   const isToday = (day: number) => {
-    const today = new Date(2024, 11, 26);
+    const today = new Date(2025, 12, 31);
     return day === today.getDate() && 
            currentMonth.getMonth() === today.getMonth() && 
            currentMonth.getFullYear() === today.getFullYear();
