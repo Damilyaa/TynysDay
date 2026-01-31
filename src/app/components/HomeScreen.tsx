@@ -25,7 +25,7 @@ export function HomeScreen() {
   };
 
   const getDayStatus = (index: number) => {
-    const dateKey = `2025-12-${String(dates[index]).padStart(2, '0')}`;
+    const dateKey = `2026-01-${String(dates[index]).padStart(2, '0')}`;
     const hasSymptom = symptomDays.has(dateKey);
     
     // Past 3 days with symptoms (Mon-Wed, indices 0-2)
