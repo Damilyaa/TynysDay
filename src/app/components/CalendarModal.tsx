@@ -9,7 +9,7 @@ interface CalendarModalProps {
 }
 
 export function CalendarModal({ isOpen, onClose, symptomDays, onToggleSymptom }: CalendarModalProps) {
-  const [currentMonth, setCurrentMonth] = useState(new Date(2024, 11, 26)); // December 2024
+  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 12, 31)); // December 2024
 
   if (!isOpen) return null;
 
