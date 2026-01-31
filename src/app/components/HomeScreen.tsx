@@ -6,13 +6,13 @@ export function HomeScreen() {
   const [selectedDay, setSelectedDay] = useState(3); // Thursday (today)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [symptomDays, setSymptomDays] = useState<Set<string>>(new Set([
-    '2025-12-23', // Monday - symptom day
-    '2025-12-24', // Tuesday - symptom day
-    '2025-12-25', // Wednesday - symptom day
+    '2026-01-14', // Monday - symptom day
+    '2026-01-15', // Tuesday - symptom day
+    '2026-01-18', // Wednesday - symptom day
   ]));
 
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const dates = [23, 24, 25, 26, 27, 28, 29];
+  const days = ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'];
+  const dates = [28, 29, 30, 31, 1, 2, 3];
 
   const toggleSymptom = (dateKey: string) => {
     const newSymptomDays = new Set(symptomDays);
@@ -69,7 +69,7 @@ export function HomeScreen() {
           </div>
         </div>
         <div className="text-center mb-6">
-          <p className="text-gray-800 text-lg">Thirsday, January 29</p>
+          <p className="text-gray-800 text-lg">Saturday, January 31</p>
           <p className="text-xs text-gray-500 mt-1">2026</p>
         </div>
 
