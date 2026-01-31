@@ -1,9 +1,4 @@
-
-  # Mobile Health App UI Design
-
-  This is a code bundle for Mobile Health App UI Design. The original project is available at https://www.figma.com/design/ahezSTRoR0GDlqOi0mUSfm/Mobile-Health-App-UI-Design.
-
-  ## Running the code
+ ## Running the code
 
   Run `npm i` to install the dependencies.
 
