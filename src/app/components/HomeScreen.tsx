@@ -1,72 +1,48 @@
 import { MapPin, Wind, Activity, AlertCircle, TrendingDown, TrendingUp, Map as MapIcon, Calendar } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { CalendarModal } from './CalendarModal';
 
-function toISODateKey(d: Date) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function startOfDay(d: Date) {
-  const x = new Date(d);
-  x.setHours(0, 0, 0, 0);
-  return x;
-}
-
 export function HomeScreen() {
-  // ✅ If you want it to always be Jan 31, 2026 (demo mode), keep this:
-  // const today = useMemo(() => new Date(2026, 0, 31), []);
-  // ✅ If you want real current date, use this instead:
-  const today = useMemo(() => new Date(), []);
-
-  const todayIndex = 3; // we’ll center the 7-day strip so index 3 is always "today"
-  const [selectedDay, setSelectedDay] = useState(todayIndex);
+  const [selectedDay, setSelectedDay] = useState(3); // Thursday (today)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [symptomDays, setSymptomDays] = useState<Set<string>>(new Set([
+    '2026-01-14', // Monday - symptom day
+    '2026-01-15', // Tuesday - symptom day
+    '2026-01-18', // Wednesday - symptom day
+  ]));
 
-  const [symptomDays, setSymptomDays] = useState<Set<string>>(
-    new Set([
-      '2026-01-14',
-      '2026-01-15',
-      '2026-01-18',
-    ])
-  );
-
-  // ✅ Build the 7 visible dates dynamically: (today - 3) ... (today + 3)
-  const weekDates = useMemo(() => {
-    const base = startOfDay(today);
-    const start = new Date(base);
-    start.setDate(base.getDate() - todayIndex);
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(start);
-      d.setDate(start.getDate() + i);
-      return d;
-    });
-  }, [today]);
+  const days = ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'];
+  const dates = [28, 29, 30, 31, 1, 2, 3];
 
   const toggleSymptom = (dateKey: string) => {
-    setSymptomDays(prev => {
-      const next = new Set(prev);
-      if (next.has(dateKey)) next.delete(dateKey);
-      else next.add(dateKey);
-      return next;
-    });
+    const newSymptomDays = new Set(symptomDays);
+    if (newSymptomDays.has(dateKey)) {
+      newSymptomDays.delete(dateKey);
+    } else {
+      newSymptomDays.add(dateKey);
+    }
+    setSymptomDays(newSymptomDays);
   };
 
   const getDayStatus = (index: number) => {
-    const dateKey = toISODateKey(weekDates[index]);
+    const dateKey = `2024-12-${String(dates[index]).padStart(2, '0')}`;
     const hasSymptom = symptomDays.has(dateKey);
+    
+    // Past 3 days with symptoms (Mon-Wed, indices 0-2)
+    if (index < 3 && hasSymptom) {
+      return 'symptom'; // Orange
+    }
+    // Future 3 days - predicted risk (Fri-Sun, indices 4-6)
+    if (index > 3 && index < 6) {
+      return 'risk'; // Red
+    }
 
-    // Past days
-    if (index < todayIndex && hasSymptom) return 'symptom';
-
-    // Future days (next 3 days after today) = predicted risk
-    if (index > todayIndex && index <= todayIndex + 3) return 'risk';
-
-    // Today
-    if (index === todayIndex) return 'today';
-
+   
+    
+    // Today (Thu, index 3)
+    if (index === 3) {
+      return 'today';
+    }
     return 'normal';
   };
 
@@ -80,7 +56,7 @@ export function HomeScreen() {
       {/* Header */}
       <div className="bg-white px-6 pt-14 pb-6 rounded-b-3xl shadow-sm">
         <div className="flex items-center justify-between mb-4">
-          <button
+          <button 
             onClick={() => setIsCalendarOpen(true)}
             className="flex items-center gap-2 text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-xl transition-colors"
           >
@@ -92,54 +68,49 @@ export function HomeScreen() {
             <span className="text-sm">Astana, KZ</span>
           </div>
         </div>
-
-        {/* ✅ Use real today for the title too */}
         <div className="text-center mb-6">
-          <p className="text-gray-800 text-lg">
-            {today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-          </p>
-          <p className="text-xs text-gray-500 mt-1">{today.getFullYear()}</p>
+          <p className="text-gray-800 text-lg">Saturday, January 31</p>
+          <p className="text-xs text-gray-500 mt-1">2026</p>
         </div>
 
         {/* Daily Symptom Checker */}
         <div className="mb-4">
           <p className="text-sm text-gray-600 mb-3">Daily Symptom Log</p>
-
           <div className="flex gap-2 overflow-x-auto pb-2">
-            {weekDates.map((d, index) => {
+            {days.map((day, index) => {
               const status = getDayStatus(index);
               const isSelected = selectedDay === index;
-
+              
               let bgClass = 'bg-gray-100 text-gray-600 hover:bg-gray-200';
-              let indicator: React.ReactNode = null;
-
+              let indicator = null;
+              
               if (status === 'symptom') {
-                bgClass = isSelected
-                  ? 'bg-orange-500 text-white shadow-md'
+                bgClass = isSelected 
+                  ? 'bg-orange-500 text-white shadow-md' 
                   : 'bg-orange-100 text-orange-700 hover:bg-orange-200';
-                indicator = <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500" />;
+                indicator = <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500"></div>;
               } else if (status === 'risk') {
-                bgClass = isSelected
-                  ? 'bg-red-500 text-white shadow-md'
+                bgClass = isSelected 
+                  ? 'bg-red-500 text-white shadow-md' 
                   : 'bg-red-100 text-red-700 hover:bg-red-200';
-                indicator = <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500" />;
+                indicator = <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500"></div>;
               } else if (status === 'today') {
-                bgClass = isSelected
-                  ? 'bg-teal-500 text-white shadow-md'
+                bgClass = isSelected 
+                  ? 'bg-teal-500 text-white shadow-md' 
                   : 'bg-teal-100 text-teal-700 hover:bg-teal-200';
               } else if (status === 'normal') {
-                // ✅ normal = green
-                bgClass = 'bg-green-100 text-green-700 hover:bg-green-200';
+                let bgClass =
+                "bg-green-100 text-green-700 hover:bg-green-200"; // ✅ normal green
+              let indicator: React.ReactNode = null;
               }
-
-              // Keep your behavior: if selected and normal, show teal
+              
               if (isSelected && status === 'normal') {
                 bgClass = 'bg-teal-500 text-white shadow-md';
               }
 
               return (
                 <button
-                  key={toISODateKey(d)}
+                  key={index}
                   onClick={() => setSelectedDay(index)}
                   className={`
                     relative flex-shrink-0 flex flex-col items-center justify-center w-12 h-16 rounded-2xl transition-all
@@ -147,20 +118,19 @@ export function HomeScreen() {
                   `}
                 >
                   {!isSelected && indicator}
-                  <span className="text-xs mb-1">{d.toLocaleDateString('en-US', { weekday: 'short' })}</span>
-                  <span className="text-sm font-medium">{d.getDate()}</span>
+                  <span className="text-xs mb-1">{day}</span>
+                  <span className="text-sm font-medium">{dates[index]}</span>
                 </button>
               );
             })}
           </div>
-
           <div className="flex items-center gap-4 mt-3 text-xs">
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-orange-500" />
+              <div className="w-3 h-3 rounded-full bg-orange-500"></div>
               <span className="text-gray-600">Symptom logged</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
+              <div className="w-3 h-3 rounded-full bg-red-500"></div>
               <span className="text-gray-600">High risk predicted</span>
             </div>
           </div>
